@@ -23,17 +23,21 @@ Shared Claude Code skills, hooks, and templates for Powerhouse document model de
 
 ## Prerequisites
 
-- [Claude Code](https://claude.ai/claude-code) CLI installed and authenticated
-- [Obsidian](https://obsidian.md/) installed
-- `bun` installed (`curl -fsSL https://bun.sh/install | bash`)
-- Node.js 18+ (for GitNexus)
+1. **Claude Code** CLI installed and authenticated:
+   ```bash
+   npm install -g @anthropic-ai/claude-code
+   claude auth login
+   ```
+2. **Obsidian** installed — [obsidian.md](https://obsidian.md/)
+3. **bun** installed — `curl -fsSL https://bun.sh/install | bash`
+4. **Node.js 18+** (for GitNexus)
 
 ## Setup
 
 ### 1. Clone this repo
 
 ```bash
-git clone <this-repo-url> ~/apeiron-skills
+git clone https://github.com/apeiron-M/apeiron-skills.git ~/apeiron-skills
 cd ~/apeiron-skills
 ```
 
@@ -46,9 +50,9 @@ cp apeiron.config.example.yaml apeiron.config.yaml
 Edit `apeiron.config.yaml`:
 
 ```yaml
-vault_path: ~/knowledge          # where your Obsidian vault will live
+vault_path: ~/knowledge          # where the shared vault will be cloned
 username: your-name              # for commit attribution
-vault_remote: ""                 # optional: git remote for shared vault
+vault_remote: "https://github.com/apeiron-M/powerhouse-knowledge.git"
 ```
 
 ### 3. Run user setup (once per machine)
@@ -62,16 +66,40 @@ This will:
 - Copy GitNexus hooks to `~/.claude/hooks/`
 - Generate `~/.claude/CLAUDE.md` with your vault path
 - Install the Ars Contexta plugin (if not already installed)
-- Optionally clone a shared vault
+- Clone the shared vault from `vault_remote` to `vault_path`
 
-### 4. Create your Obsidian vault
+### 4. Open the vault in Obsidian
 
-1. Open Obsidian → "Create new vault" → use the path from your config
-2. Open Claude Code anywhere: `claude`
-3. Run `/setup` to scaffold the vault structure (folders, templates, MOCs)
-4. Run `/health` to verify everything is wired
+Since the shared vault was cloned with all content (97 domain notes, templates, etc.), just open it:
 
-### 5. Set up a Powerhouse repo
+1. Open Obsidian → "Open folder as vault" → select your `vault_path` (e.g. `~/knowledge`)
+2. That's it — the vault is already scaffolded. **Do NOT run `/setup`** — that would overwrite existing content.
+3. Verify in Claude Code: `claude` then `/health`
+
+> **Note:** `/setup` is only for creating a vault from scratch. Since we're using a shared canonical vault, skip it.
+
+### 5. Install marketplace skills
+
+The Apeiron skills delegate to marketplace skills. Install them in Claude Code:
+
+```bash
+claude plugin install requirements-clarity
+claude plugin install faion-business-analyst
+claude plugin install pricing-strategy
+claude plugin install agile-product-owner
+claude plugin install frontend-to-backend-requirements
+claude plugin install simplify
+claude plugin install react-best-practices
+claude plugin install frontend-design
+claude plugin install ui-ux-pro-max
+claude plugin install web-design-guidelines
+claude plugin install webapp-testing
+claude plugin install visual-explainer
+```
+
+See [Which skill uses what](#which-skill-uses-what) for details on each.
+
+### 6. Set up a Powerhouse repo
 
 ```bash
 cd ~/path/to/your-repo
@@ -85,7 +113,7 @@ This will:
 - Bootstrap project settings and memory
 - Optionally run GitNexus indexing
 
-### 6. Verify
+### 7. Verify
 
 ```bash
 cd ~/path/to/your-repo
@@ -160,44 +188,26 @@ apeiron-skills/
 
 ## Required Marketplace Skills
 
-The Apeiron skills delegate to marketplace skills that are **not included** in this repo. Install them after user setup.
-
-### Critical (Apeiron skills will reference these directly)
-
-```bash
-# In Claude Code, run /find-skills or install manually:
-claude /install-skill requirements-clarity        # BA: 100-point scoring loop for vague requirements
-claude /install-skill faion-business-analyst       # BA + Architect: BABOK methodology
-claude /install-skill pricing-strategy             # BA: pricing/billing/monetization analysis
-claude /install-skill agile-product-owner          # BA + Coordinator: user stories, sprint planning
-claude /install-skill frontend-to-backend-requirements  # BA + Reviewer: frontend data needs docs
-claude /install-skill simplify                     # Developer + Reviewer: post-implementation quality check
-claude /install-skill react-best-practices         # Developer: React/Next.js performance patterns
-claude /install-skill frontend-design              # Developer: distinctive UI components
-claude /install-skill ui-ux-pro-max                # Developer: design systems, palettes, fonts
-claude /install-skill web-design-guidelines        # Developer: accessibility compliance
-claude /install-skill webapp-testing               # Developer + Reviewer: Playwright UI testing
-claude /install-skill visual-explainer             # Architect + Reviewer: HTML diagrams and audit reports
-```
+The Apeiron skills delegate to marketplace skills that are **not included** in this repo. Install them after user setup using `claude plugin install <name>`.
 
 ### Which skill uses what
 
 | Marketplace Skill | Used By |
 |-------------------|---------|
-| `requirements-clarity` | BA (vague requirements) |
-| `faion-business-analyst` | BA, Architect (structured BA methodology) |
-| `pricing-strategy` | BA (pricing/billing involved) |
+| `requirements-clarity` | BA (100-point scoring loop for vague requirements) |
+| `faion-business-analyst` | BA, Architect (BABOK structured methodology) |
+| `pricing-strategy` | BA (pricing/billing/monetization analysis) |
 | `agile-product-owner` | BA, Coordinator (user stories, sprint planning) |
-| `frontend-to-backend-requirements` | BA, Reviewer (UI data needs → backend docs) |
-| `simplify` | Developer, Reviewer (code quality check) |
-| `react-best-practices` | Developer (editor performance) |
-| `frontend-design` | Developer (distinctive UI) |
-| `ui-ux-pro-max` | Developer (design systems) |
-| `web-design-guidelines` | Developer (accessibility) |
-| `webapp-testing` | Developer, Reviewer (Playwright testing) |
-| `visual-explainer` | Architect, Reviewer (diagrams, audit reports) |
+| `frontend-to-backend-requirements` | BA, Reviewer (frontend data needs docs) |
+| `simplify` | Developer, Reviewer (post-implementation quality check) |
+| `react-best-practices` | Developer (React/Next.js performance patterns) |
+| `frontend-design` | Developer (distinctive UI components) |
+| `ui-ux-pro-max` | Developer (design systems, palettes, fonts) |
+| `web-design-guidelines` | Developer (accessibility compliance) |
+| `webapp-testing` | Developer, Reviewer (Playwright UI testing) |
+| `visual-explainer` | Architect, Reviewer (HTML diagrams and audit reports) |
 
-**Without these, Apeiron will still work** — but Claude will skip the delegated skill and handle the task with its general knowledge instead of the specialized prompt.
+**Without these, Apeiron will still work** — but Claude will use general knowledge instead of the specialized prompt for that task.
 
 ## Reviewer Reference Files
 
@@ -224,3 +234,10 @@ git pull
 ```
 
 Skills are symlinked, so updates propagate to all repos immediately.
+
+## Related Repos
+
+| Repo | Purpose |
+|------|---------|
+| [powerhouse-knowledge](https://github.com/apeiron-M/powerhouse-knowledge) | Shared canonical Obsidian vault (97 domain notes, templates, team goals) |
+| [arscontexta](https://github.com/agenticnotetaking/arscontexta) | Ars Contexta plugin (vault management, note extraction, health checks) |
