@@ -158,6 +158,47 @@ apeiron-skills/
 /apeiron-coordinator ← invokable at any stage for dependency tracking
 ```
 
+## Required Marketplace Skills
+
+The Apeiron skills delegate to marketplace skills that are **not included** in this repo. Install them after user setup.
+
+### Critical (Apeiron skills will reference these directly)
+
+```bash
+# In Claude Code, run /find-skills or install manually:
+claude /install-skill requirements-clarity        # BA: 100-point scoring loop for vague requirements
+claude /install-skill faion-business-analyst       # BA + Architect: BABOK methodology
+claude /install-skill pricing-strategy             # BA: pricing/billing/monetization analysis
+claude /install-skill agile-product-owner          # BA + Coordinator: user stories, sprint planning
+claude /install-skill frontend-to-backend-requirements  # BA + Reviewer: frontend data needs docs
+claude /install-skill simplify                     # Developer + Reviewer: post-implementation quality check
+claude /install-skill react-best-practices         # Developer: React/Next.js performance patterns
+claude /install-skill frontend-design              # Developer: distinctive UI components
+claude /install-skill ui-ux-pro-max                # Developer: design systems, palettes, fonts
+claude /install-skill web-design-guidelines        # Developer: accessibility compliance
+claude /install-skill webapp-testing               # Developer + Reviewer: Playwright UI testing
+claude /install-skill visual-explainer             # Architect + Reviewer: HTML diagrams and audit reports
+```
+
+### Which skill uses what
+
+| Marketplace Skill | Used By |
+|-------------------|---------|
+| `requirements-clarity` | BA (vague requirements) |
+| `faion-business-analyst` | BA, Architect (structured BA methodology) |
+| `pricing-strategy` | BA (pricing/billing involved) |
+| `agile-product-owner` | BA, Coordinator (user stories, sprint planning) |
+| `frontend-to-backend-requirements` | BA, Reviewer (UI data needs → backend docs) |
+| `simplify` | Developer, Reviewer (code quality check) |
+| `react-best-practices` | Developer (editor performance) |
+| `frontend-design` | Developer (distinctive UI) |
+| `ui-ux-pro-max` | Developer (design systems) |
+| `web-design-guidelines` | Developer (accessibility) |
+| `webapp-testing` | Developer, Reviewer (Playwright testing) |
+| `visual-explainer` | Architect, Reviewer (diagrams, audit reports) |
+
+**Without these, Apeiron will still work** — but Claude will skip the delegated skill and handle the task with its general knowledge instead of the specialized prompt.
+
 ## Reviewer Reference Files
 
 The `apeiron-reviewer` skill ships with reference files that are **repo-specific**:
