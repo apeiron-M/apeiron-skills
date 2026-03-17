@@ -1,0 +1,17 @@
+# Apeiron Skills — User Configuration
+# Copy this file to apeiron.config.yaml and fill in your values.
+# apeiron.config.yaml is git-ignored — never commit it.
+
+# Path to your Obsidian vault (Ars Contexta knowledge system)
+# The install script patches this into ~/.claude/CLAUDE.md and skill references.
+# Examples:
+#   Linux/WSL: /mnt/f/PowerhouseVault/knowledge
+#   macOS:     ~/Documents/knowledge
+vault_path: ~/knowledge
+
+# Your name (used in commit conventions and escalation templates)
+username: your-name
+
+# Git remote for a shared vault (optional — leave empty for local-only vault)
+# If set, install.sh will clone this to vault_path if the directory doesn't exist.
+vault_remote: ""
