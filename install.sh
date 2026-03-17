@@ -27,6 +27,25 @@ yaml_get() {
   grep "^${key}:" "$file" 2>/dev/null | sed "s/^${key}:[[:space:]]*//" | sed 's/^"//' | sed 's/"$//' | sed "s/^'//" | sed "s/'$//"
 }
 
+# ── Prerequisite Checks ───────────────────────────────────────────────
+
+check_prerequisites() {
+  local missing=()
+
+  command -v git &>/dev/null   || missing+=("git")
+  command -v claude &>/dev/null || missing+=("claude (Claude Code CLI — npm install -g @anthropic-ai/claude-code)")
+  command -v bun &>/dev/null   || missing+=("bun (curl -fsSL https://bun.sh/install | bash)")
+  command -v node &>/dev/null  || missing+=("node (Node.js 18+ — required for GitNexus hooks)")
+
+  if [[ ${#missing[@]} -gt 0 ]]; then
+    echo "Missing prerequisites:"
+    for dep in "${missing[@]}"; do
+      echo "  ✗ $dep"
+    done
+    die "Install the missing dependencies and try again."
+  fi
+}
+
 # ── Load Config ──────────────────────────────────────────────────────
 
 load_config() {
@@ -137,8 +156,12 @@ user_setup() {
   echo "═══ User setup complete ═══"
   echo ""
   echo "Next steps:"
-  echo "  1. Open Obsidian → create or open vault at: $VAULT_PATH"
-  echo "  2. Run 'claude' in any repo, then /setup to scaffold vault structure"
+  echo "  1. Open Obsidian → 'Open folder as vault' → select: $VAULT_PATH"
+  echo "     ⚠  Do NOT run /setup in Claude Code — the shared vault is already scaffolded."
+  echo "  2. Install marketplace skills (see README for list):"
+  echo "     claude plugin install requirements-clarity"
+  echo "     claude plugin install faion-business-analyst"
+  echo "     ... (see README.md for full list)"
   echo "  3. cd into a Powerhouse repo and run: $SCRIPT_DIR/install.sh --repo-setup"
 }
 
@@ -250,7 +273,8 @@ repo_setup() {
   if [[ -f "$mcp_config" ]]; then
     ok "mcp.json already exists"
   else
-    read -rp "  Does this repo use a local Reactor (ph vetra)? [y/N] " use_reactor
+    info "Reactor MCP connects Claude to the Powerhouse drive API (requires 'ph vetra' running on port 4001)"
+    read -rp "  Set up Reactor MCP for this repo? [y/N] " use_reactor
     if [[ "$use_reactor" =~ ^[Yy]$ ]]; then
       cp "$SCRIPT_DIR/templates/mcp-template.json" "$mcp_config"
       ok "Created .claude/mcp.json with reactor-mcp"
@@ -331,6 +355,7 @@ usage() {
 
 [[ $# -ge 1 ]] || usage
 
+check_prerequisites
 load_config
 
 case "$1" in
