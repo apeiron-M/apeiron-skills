@@ -14,4 +14,4 @@ username: your-name
 
 # Git remote for a shared vault (optional — leave empty for local-only vault)
 # If set, install.sh will clone this to vault_path if the directory doesn't exist.
-vault_remote: ""
+vault_remote: "https://github.com/apeiron-M/powerhouse-knowledge.git"
