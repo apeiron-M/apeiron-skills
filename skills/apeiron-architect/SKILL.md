@@ -31,6 +31,7 @@ You are the Architect Agent. Your input is a requirements document from the Busi
 | `gitnexus-impact-analysis` | Assess blast radius before proposing schema changes — "what breaks if I add this type?" |
 | `gitnexus-exploring` | Navigate unfamiliar codebase areas to understand existing patterns |
 | `visual-explainer` | Generate architecture diagrams for schema proposals and type relationships |
+| `superpowers-writing-plans` | **Multi-task specs only** — convert spec into bite-sized executable tasks with exact file paths and complete code. Prompt at Step 7 (Handoff) if the spec has 3+ operations OR touches 2+ subsystems (reducer + editor + subgraph). Skip for single-field schema extensions. |
 | `arscontexta:architect` | Research-backed architecture advice for schema design decisions |
 | `arscontexta:recommend` | Grounded recommendations when choosing between approaches |
 | `apeiron-coordinator` | Spec includes external dependencies — verify they're registered and on track |
@@ -132,8 +133,15 @@ When the spec is complete:
 
 1. Present the schema design for human review
 2. Flag any architectural decisions that need stakeholder input
+
+**Plan-decomposition check:** If the spec has **3+ operations** OR touches **2+ subsystems** (reducer + editor + subgraph), ask the user:
+
+> "This spec spans N operations across reducer/editor/subgraph. Want to delegate to `superpowers-writing-plans` to break it into bite-sized executable tasks (exact file paths, complete code per step) before Developer starts?"
+
+If they agree, invoke `superpowers-writing-plans` against the spec — it produces a task plan that Developer can execute step-by-step. If they decline, or the spec is a single-field extension, hand off the spec directly.
+
 3. Recommend invoking `apeiron-developer` as the next stage
-4. The Developer will implement using `powervetra` and the spec
+4. The Developer will implement using `powervetra` and the spec (and the task plan if produced)
 
 ### Step 8: Persist to Knowledge Vault
 

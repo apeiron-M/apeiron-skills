@@ -31,6 +31,7 @@ Invoke these skills as needed during analysis:
 | `frontend-to-backend-requirements` | Feature has UI implications — documents frontend data needs for backend |
 | `pricing-strategy` | Feature involves pricing tiers, billing, or monetization decisions |
 | `agile-product-owner` | Requirements need INVEST-compliant user stories for sprint planning |
+| `superpowers-brainstorming` | **Net-new ideas only** — Socratic design refinement with HARD-GATE before any spec. Prompt at Step 1 if the work is genuinely new (no prior PRD, fuzzy scope, no upstream stakeholder-approved doc). Skip for revisions or field additions to existing models. |
 | `arscontexta:ask` | Query prior domain decisions ("why did we structure billing this way?") |
 | `arscontexta:add-domain` | New workstream introduces a new knowledge domain |
 | `apeiron-coordinator` | External dependencies identified — register them with owner, deadline, escalation trigger |
@@ -49,6 +50,12 @@ Capture the raw input. Ask:
 4. **What exists today?** — Current state, workarounds, pain points.
 
 If the answers are vague, invoke `requirements-clarity` to run the scoring loop.
+
+**Net-new check (after intake):** If this is genuinely net-new work (no prior PRD in `docs/prds/`, fuzzy scope, no upstream stakeholder-approved doc — *not* a revision or field addition to an existing model), ask the user:
+
+> "This looks like net-new work. Want to run `superpowers-brainstorming` first to lock in design before we structure requirements? It will Socratically refine the idea and gate on your approval before we proceed."
+
+If the user agrees, invoke `superpowers-brainstorming` and use its design output as input to Step 3 (Requirements Structuring). If they decline, or if the work is a revision, proceed directly to Step 2.
 
 ### Step 2: Discover Existing Context
 
