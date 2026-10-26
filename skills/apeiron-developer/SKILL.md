@@ -33,6 +33,8 @@ You are the Developer Agent. Your input is a technical spec from the Architect s
 | `web-design-guidelines` | Accessibility and Web Interface Guidelines compliance for editors |
 | `webapp-testing` | Verify editor in-browser via Playwright — screenshots, interaction testing |
 | `simplify` | Post-implementation self-check — code reuse, quality, efficiency |
+| `superpowers-subagent-driven-development` | **3+ independent tasks** — dispatch fresh subagent per task with two-stage review (spec compliance, then code quality). Prompt at Step 1 if a writing-plans plan exists, or if the spec has 3+ operations. Skip for single-reducer-change tasks. |
+| `superpowers-test-driven-development` | **Reducer work only** — RED-GREEN-REFACTOR (write failing test, watch it fail, write minimal code). Prompt at Step 3 (Reducer Implementation). Skip for editor work (use webapp-testing instead). |
 | `gitnexus-debugging` | Trace bugs through call chains when reducer logic or editor behavior fails |
 | `gitnexus-refactoring` | Plan safe refactors with blast radius and dependency mapping |
 | `apeiron-coordinator` | Before starting — check if all upstream dependencies are delivered |
@@ -54,6 +56,12 @@ Read the spec from `docs/prds/{feature-name}-v{version}-specs.md`. Extract:
 5. **Editor impact** — which UI components to build/modify
 
 **Before starting implementation**, check `docs/coordination/` for a dependency register. If any critical-path dependency is not `DELIVERED`, flag it immediately via `apeiron-coordinator` rather than starting work that will stall.
+
+**Subagent-dispatch check:** If a writing-plans task plan exists at `docs/prds/{feature}-v{N}-plan.md`, OR if the spec has **3+ independent operations** (separate reducers, separate editor sections, separate subgraph fields), ask the user:
+
+> "This implementation has N independent tasks. Want to use `superpowers-subagent-driven-development` to dispatch them with two-stage review (spec compliance, then code quality) per task? Each subagent runs fresh — no context pollution between tasks."
+
+If they agree, delegate execution to subagent-driven-development. If they decline, or the implementation is a single-reducer change, proceed with the inline steps below.
 
 ### Step 2: Schema Implementation (Two-Step Rule)
 
@@ -81,6 +89,12 @@ Also manually update the reducer files in `document-models/<model>/src/reducers/
 **Forgetting either step causes bugs.** MCP updates feed future code generation. Source updates feed the running application.
 
 ### Step 3: Reducer Implementation
+
+**TDD check (before writing reducer code):** Reducers are pure functions with deterministic inputs/outputs — ideal for TDD. Ask the user:
+
+> "Want to follow `superpowers-test-driven-development` for the reducers? RED-GREEN-REFACTOR — write the failing test first, watch it fail, then write minimal reducer code to make it pass."
+
+If they agree, follow the TDD loop per reducer. If they decline, write reducers directly per the conventions below.
 
 Write pure, synchronous reducers following Powerhouse conventions:
 
@@ -156,7 +170,7 @@ When implementation is complete:
 1. **Propose `/remember`** for any implementation friction: unexpected type issues, reducer edge cases, MCP sequencing gotchas, editor wiring discoveries. Example: "During implementation I discovered that nullable inputs need `|| null` not `?? null` — this is a gotcha worth capturing."
 2. **If spec deviations occurred**, propose capturing them: "The spec said X but implementation required Y because Z — this is an architecture decision worth extracting."
 3. **Wait for user approval** before running any arscontexta command. Do NOT auto-capture.
-4. **Update `self/goals.md`** at the vault path configured in `~/.claude/CLAUDE.md` (e.g. `<vault_path>/self/goals.md`) — note implementation completion and any open items.
+4. **Update `self/goals.md`** at `/mnt/f/PowerhouseVault/knowledge/self/goals.md` — note implementation completion and any open items.
 
 **What's vault-worthy from this stage:**
 - Implementation gotchas and discovered constraints

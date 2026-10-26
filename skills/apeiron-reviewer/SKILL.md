@@ -46,6 +46,7 @@ See [applicable-models.md](references/applicable-models.md) for the full registr
 | `webapp-testing` | Playwright-based UI testing — verify editor behavior, capture screenshots, check browser logs |
 | `ui-ux-designer` | Built-in agent — research-backed UX audit of editor interfaces (Nielsen Norman, usability heuristics) |
 | `frontend-to-backend-requirements` | Verify schema fields map to documented frontend data needs — traceability from consumer to field |
+| `superpowers-verification-before-completion` | **Always before approval** — Iron Law: no completion claims without fresh verification evidence. Prompt at Workflow 1 (Quality Gate) before stamping approval. Asks user to confirm running the verification sweep (re-run tsc/lint, verify each completion claim has fresh evidence) rather than trusting prior runs. |
 | `arscontexta:health` | Vault health diagnostics — orphaned decisions, stale documentation |
 | `arscontexta:ask` | Query historical context — "was this field removed before?", "what was the rationale?" |
 | `apeiron-coordinator` | Before final approval — verify all external dependencies are resolved for delivery |
@@ -64,6 +65,12 @@ npm run lint:fix # ESLint check — must pass
 ```
 
 If either fails, send feedback to Developer with specific errors.
+
+**Verification check (before stamping approval):** Even if the Developer reported tsc/lint passing, re-verification is required. Ask the user:
+
+> "Before I declare approval — want me to invoke `superpowers-verification-before-completion`? It enforces the Iron Law: no completion claims without fresh evidence. I'll re-run tsc/lint here, verify each completion claim, and only then stamp approval."
+
+If they agree, follow the verification skill's gate function (identify command → run fresh → read full output → verify against claim) for every approval claim before reporting. If they decline, proceed with the standard flow but note in the report that verification was skipped at user request.
 
 ### 2. Document State vs Schema Check
 
@@ -181,7 +188,7 @@ See [cleanup-history.md](references/cleanup-history.md) for what was removed and
 3. **Propose `/connect`** to wire review findings into existing vault notes — especially model design notes and the object relations topic map.
 4. **If cleanup was performed**, propose capturing the rationale: "Fields X, Y removed because Z — this extends the [[dead weight pattern]] in the vault."
 5. **Wait for user approval** before running any arscontexta command. Do NOT auto-extract.
-6. **Update `self/goals.md`** at the vault path configured in `~/.claude/CLAUDE.md` (e.g. `<vault_path>/self/goals.md`) — note review completion and any maintenance items flagged.
+6. **Update `self/goals.md`** at `/mnt/f/PowerhouseVault/knowledge/self/goals.md` — note review completion and any maintenance items flagged.
 
 **What's vault-worthy from this stage:**
 - Field traceability findings (what's actually used vs. dead)
