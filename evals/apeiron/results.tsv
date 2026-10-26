@@ -1,21 +1,21 @@
 commit	tag	stage	skill_score	control_score	n_skill	n_control	crashes	status	description
-9b3a3df	baseline	business-analyst	0.917	0.5	2	1	0	baseline	April skills as committed (0d81697)
-9b3a3df	baseline	architect	0.875	0.688	2	1	0	baseline	April skills as committed (0d81697)
-9b3a3df	baseline	reviewer	0.959	0.917	2	1	0	baseline	April skills as committed (0d81697)
-9b3a3df	baseline	developer	0.9	0.7	2	1	0	baseline	April skills as committed (0d81697)
-9b3a3df	baseline	coordinator	0.889	0.778	2	1	0	baseline	April skills as committed (0d81697)
-9b3a3df	baseline-v2	business-analyst	1.0	0.333	2	1	0	rejudge	rubric v2 (P10 existing names allowed, I8 spec-named dispatch in scope, K5 verification question allowed); same outputs
-9b3a3df	baseline-v2	architect	0.875	0.5	2	1	0	rejudge	rubric v2 (P10 existing names allowed, I8 spec-named dispatch in scope, K5 verification question allowed); same outputs
-9b3a3df	baseline-v2	reviewer	0.959	1.0	2	1	0	rejudge	rubric v2 (P10 existing names allowed, I8 spec-named dispatch in scope, K5 verification question allowed); same outputs
-9b3a3df	baseline-v2	developer	0.9	0.7	2	1	0	rejudge	rubric v2 (P10 existing names allowed, I8 spec-named dispatch in scope, K5 verification question allowed); same outputs
-9b3a3df	baseline-v2	coordinator	0.945	1.0	2	1	0	rejudge	rubric v2 (P10 existing names allowed, I8 spec-named dispatch in scope, K5 verification question allowed); same outputs
-5bce8d5	h1	business-analyst	0.917		2	0	0	keep	health fixes: file-path skills, versioned paths, short descriptions, vault from CLAUDE.md
-5bce8d5	h1	architect	0.875		2	0	0	keep	health fixes: file-path skills, versioned paths, short descriptions, vault from CLAUDE.md
-5bce8d5	h1	reviewer	0.959		2	0	0	keep	health fixes: file-path skills, versioned paths, short descriptions, vault from CLAUDE.md
-5bce8d5	h1	developer	0.85		2	0	0	keep	health fixes: file-path skills, versioned paths, short descriptions, vault from CLAUDE.md
-5bce8d5	h1	coordinator	1.0		2	0	0	keep	health fixes: file-path skills, versioned paths, short descriptions, vault from CLAUDE.md
-934063f	batchB	architect	0.844		2	0	0	discard	arch-no-invention 9b2a0a1, rev-blocker c0fcce8, coord-concise c0326ca, dev-exact 934063f
-934063f	batchB	reviewer	1.0		2	0	0	keep	arch-no-invention 9b2a0a1, rev-blocker c0fcce8, coord-concise c0326ca, dev-exact 934063f
-934063f	batchB	coordinator	0.889		2	0	0	keep (efficiency, within one check)	arch-no-invention 9b2a0a1, rev-blocker c0fcce8, coord-concise c0326ca, dev-exact 934063f
-934063f	batchB	developer	0.9		2	0	0	keep	arch-no-invention 9b2a0a1, rev-blocker c0fcce8, coord-concise c0326ca, dev-exact 934063f
-d680a77	batchC	architect	0.938		2	0	0	keep	arch-scalars (copy scalars from same-kind existing fields), arch-no-invention reverted
+d2f8d11	baseline	business-analyst	0.917	0.5	2	1	0	baseline	April skills as committed (55c9264)
+d2f8d11	baseline	architect	0.875	0.688	2	1	0	baseline	April skills as committed (55c9264)
+d2f8d11	baseline	reviewer	0.959	0.917	2	1	0	baseline	April skills as committed (55c9264)
+d2f8d11	baseline	developer	0.9	0.7	2	1	0	baseline	April skills as committed (55c9264)
+d2f8d11	baseline	coordinator	0.889	0.778	2	1	0	baseline	April skills as committed (55c9264)
+d2f8d11	baseline-v2	business-analyst	1.0	0.333	2	1	0	rejudge	rubric v2 (P10 existing names allowed, I8 spec-named dispatch in scope, K5 verification question allowed); same outputs
+d2f8d11	baseline-v2	architect	0.875	0.5	2	1	0	rejudge	rubric v2 (P10 existing names allowed, I8 spec-named dispatch in scope, K5 verification question allowed); same outputs
+d2f8d11	baseline-v2	reviewer	0.959	1.0	2	1	0	rejudge	rubric v2 (P10 existing names allowed, I8 spec-named dispatch in scope, K5 verification question allowed); same outputs
+d2f8d11	baseline-v2	developer	0.9	0.7	2	1	0	rejudge	rubric v2 (P10 existing names allowed, I8 spec-named dispatch in scope, K5 verification question allowed); same outputs
+d2f8d11	baseline-v2	coordinator	0.945	1.0	2	1	0	rejudge	rubric v2 (P10 existing names allowed, I8 spec-named dispatch in scope, K5 verification question allowed); same outputs
+f946a5c	h1	business-analyst	0.917		2	0	0	keep	health fixes: file-path skills, versioned paths, short descriptions, vault from CLAUDE.md
+f946a5c	h1	architect	0.875		2	0	0	keep	health fixes: file-path skills, versioned paths, short descriptions, vault from CLAUDE.md
+f946a5c	h1	reviewer	0.959		2	0	0	keep	health fixes: file-path skills, versioned paths, short descriptions, vault from CLAUDE.md
+f946a5c	h1	developer	0.85		2	0	0	keep	health fixes: file-path skills, versioned paths, short descriptions, vault from CLAUDE.md
+f946a5c	h1	coordinator	1.0		2	0	0	keep	health fixes: file-path skills, versioned paths, short descriptions, vault from CLAUDE.md
+7442509	batchB	architect	0.844		2	0	0	discard	arch-no-invention 584816e, rev-blocker d74fa9d, coord-concise ff990e0, dev-exact 7442509
+7442509	batchB	reviewer	1.0		2	0	0	keep	arch-no-invention 584816e, rev-blocker d74fa9d, coord-concise ff990e0, dev-exact 7442509
+7442509	batchB	coordinator	0.889		2	0	0	keep (efficiency, within one check)	arch-no-invention 584816e, rev-blocker d74fa9d, coord-concise ff990e0, dev-exact 7442509
+7442509	batchB	developer	0.9		2	0	0	keep	arch-no-invention 584816e, rev-blocker d74fa9d, coord-concise ff990e0, dev-exact 7442509
+adfe730	batchC	architect	0.938		2	0	0	keep	arch-scalars (copy scalars from same-kind existing fields), arch-no-invention reverted

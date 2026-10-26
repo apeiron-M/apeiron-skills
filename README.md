@@ -241,3 +241,11 @@ Skills are symlinked, so updates propagate to all repos immediately.
 |------|---------|
 | [powerhouse-knowledge](https://github.com/apeiron-M/powerhouse-knowledge) | Shared canonical Obsidian vault (97 domain notes, templates, team goals) |
 | [arscontexta](https://github.com/agenticnotetaking/arscontexta) | Ars Contexta plugin (vault management, note extraction, health checks) |
+
+## Evals
+
+`evals/apeiron/` is an autoresearch-style lab for these skills: fixed Powerhouse scenarios (the real `subscription-instance` schema with an invented feature), rubrics from the powervetra conventions, and a bench that runs each stage with and without the skill and scores both with a three-vote judge. Results, kept and rejected experiments, and open items are in `evals/apeiron/README.md`; every run is in `evals/apeiron/results.tsv`.
+
+```
+cd evals/apeiron && python3 bench.py --stages architect --variants skill --tag my-change --desc "what changed"
+```
