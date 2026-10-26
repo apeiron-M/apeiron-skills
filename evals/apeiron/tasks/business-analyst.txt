@@ -1,0 +1,1 @@
+I am the business analyst on a Powerhouse project. The stakeholder input is in request.md and the existing model is in document-models/subscription-instance/v1/schema.graphql. Produce the requirements for this feature.

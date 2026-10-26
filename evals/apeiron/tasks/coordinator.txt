@@ -1,0 +1,1 @@
+I am working on a Powerhouse project. Today is Monday 2026-12-07. The dependency register for the scheduled tier change workstream is in scheduled-tier-change-dependencies.md. The demo to the product lead is on 2026-12-10 and the January billing run is on 2027-01-04. Check where things stand and prepare what I need to do today.

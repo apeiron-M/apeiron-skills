@@ -1,0 +1,1 @@
+I am working on a Powerhouse project. Before implementation starts, review the proposed spec in scheduled-tier-change-v1-specs.md against the requirements (scheduled-tier-change-v1-requirements.md) and the current schema (document-models/subscription-instance/v1/schema.graphql). Tell me whether it can be approved and what has to change.
