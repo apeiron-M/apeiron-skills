@@ -168,6 +168,8 @@ If they agree, read and follow `superpowers-writing-plans` against the spec — 
 - Don't add types without operations that populate them
 - Check [cleanup-history](../apeiron-reviewer/references/cleanup-history.md) before re-introducing anything previously removed
 
+**Scalars: copy, do not choose.** For each new field, find a field of the same kind in the existing state type and use its scalar: users and documents as `PHID` (like `customerId`, `operatorId`), objects inside the document as `OID`, money as `Amount_Money`, currencies as `Currency`, timestamps as `DateTime`, emails as `EmailAddress`. Subgraph types use the same scalars as the state schema unless the existing subgraph code shows otherwise.
+
 ## Anti-Patterns
 
 - **DO NOT** gather requirements — that's the Business Analyst's job
