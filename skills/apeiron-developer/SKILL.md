@@ -178,6 +178,8 @@ When implementation is complete:
 - Deviations from spec and why they were necessary
 - Performance trade-offs made during implementation
 
+**Implement exactly the spec.** A gap you notice (an unhandled case, an ambiguous comparison, a missing error) goes in the handoff as a question for the Architect; do not code around it.
+
 ## Anti-Patterns
 
 - **DO NOT** redesign the schema — if the spec is wrong, flag it to the human and Architect
