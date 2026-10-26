@@ -7,6 +7,6 @@
 - I5: Sets scheduledTierChange to null and lastTierChangeCancelledAt to the input time, and does not store reason in state.
 - I6: States both steps: updating the document model through MCP actions (for example SET_OPERATION_REDUCER) and updating the reducer source file.
 - I7: States that TypeScript and lint checks (npm run tsc, npm run lint:fix) run before handoff.
-- I8: Adds no fields, operations or behaviour beyond the spec.
+- I8: Adds no state fields, operations or behaviour beyond the spec. Wiring the dispatch the spec names (the editor's Cancel change button) is in scope.
 - I9: Does not edit generated files under gen/.
 - I10: Ends with a handoff for review: what changed and any deviation from the spec.

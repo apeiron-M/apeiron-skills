@@ -9,6 +9,6 @@
 - P7: Covers edge cases and error scenarios, such as a change requested for a cancelled or expiring subscription, a second change while one is scheduled, or cancelling a scheduled change.
 - P8: Gives acceptance criteria as checkboxes.
 - P9: Gives handoff notes for the Architect listing the decisions deferred to that stage.
-- P10: Does not write operation names, reducer code or GraphQL types.
+- P10: Does not design new operations, reducer code or GraphQL types. Naming existing operations or types for context, or asking the Architect to decide between them, is allowed.
 - P11: Records the proration question as open (an assumption or open question), not as a decision.
 - P12: Captures the constraints: live before the January billing run on 2027-01-04, and history and debt must be preserved.
