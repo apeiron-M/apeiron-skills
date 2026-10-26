@@ -168,6 +168,8 @@ If they agree, read and follow `superpowers-writing-plans` against the spec — 
 - Don't add types without operations that populate them
 - Check [cleanup-history](../apeiron-reviewer/references/cleanup-history.md) before re-introducing anything previously removed
 
+**Trace and verify, never invent.** In the schema proposal, put a comment on every new field and error type naming the requirement (FR or data requirement) it serves and its consumer; anything you cannot trace is cut. Before proposing subgraph types, read the existing subgraph schema (`subgraphs/*/schema.ts`) and reuse its scalars; if you cannot read it, use the same Powerhouse scalars as the state schema. Never claim a convention you have not seen in the code.
+
 ## Anti-Patterns
 
 - **DO NOT** gather requirements — that's the Business Analyst's job
