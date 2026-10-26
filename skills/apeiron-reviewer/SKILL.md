@@ -1,9 +1,7 @@
 ---
 name: apeiron-reviewer
-description: "Reviewer Agent for the Apeiron workflow. Schema hygiene, document state verification, delivery checklist, and query field mapping for ALL Powerhouse document models in this repo. Use when (1) an implementation needs reviewing before merge, (2) checking a live document's state against its schema for unused/empty fields, (3) auditing a document model for dead weight, (4) verifying subgraph query types match the schema, (5) preparing a schema delivery for backend consumers, (6) running a weekly backend sync, or (7) running TypeScript/ESLint checks. Triggers on: schema audit, dead weight, field mapping, query fields, backend sync, delivery checklist, apeiron check, subgraph query, document state check, unused fields, review implementation, approve schema."
+description: "Use when Powerhouse work needs review before merge or delivery: schema hygiene and dead fields, live document state versus schema, subgraph field mapping, delivery checklist, feature manifest. Powerhouse and Vetra repos."
 ---
-
-# Pair Business Analysis
 
 # Apeiron Reviewer
 
@@ -24,7 +22,7 @@ You are the Reviewer Agent. Your input is code from the Developer stage. Your ou
 
 ## Core Rule
 
-**Every schema field must be traceable to a consumer.** If a field exists in any `document-models/<model>/schema.graphql`, it must be:
+**Every schema field must be traceable to a consumer.** If a field exists in any `document-models/<model>/v<N>/schema.graphql`, it must be:
 1. Used in at least one editor component (dispatched or displayed)
 2. Populated in live document instances (not always empty/null/default)
 3. Mapped in a subgraph resolver AND exposed in the subgraph schema (if externally consumed)
@@ -38,13 +36,15 @@ See [applicable-models.md](references/applicable-models.md) for the full registr
 
 ## Delegated Skills
 
+These are files: read `~/.claude/skills/<name>/SKILL.md` and apply it. Do not wait for a Skill tool; it may not exist in this environment. superpowers skills live in `~/.claude/skills/superpowers-<name>/`.
+
 | Skill | When to Use |
 |-------|-------------|
 | `gitnexus-impact-analysis` | Verify blast radius of schema changes before approving |
-| `simplify` | Review implementation code for unnecessary complexity and missed reuse |
+| `simplify` (if installed) | Review implementation code for unnecessary complexity and missed reuse |
 | `visual-explainer` | Generate audit reports, comparison tables, and review dashboards as HTML pages |
 | `webapp-testing` | Playwright-based UI testing — verify editor behavior, capture screenshots, check browser logs |
-| `ui-ux-designer` | Built-in agent — research-backed UX audit of editor interfaces (Nielsen Norman, usability heuristics) |
+| `ui-ux-designer` (if available) | Built-in agent — research-backed UX audit of editor interfaces (Nielsen Norman, usability heuristics) |
 | `frontend-to-backend-requirements` | Verify schema fields map to documented frontend data needs — traceability from consumer to field |
 | `superpowers-verification-before-completion` | **Always before approval** — Iron Law: no completion claims without fresh verification evidence. Prompt at Workflow 1 (Quality Gate) before stamping approval. Asks user to confirm running the verification sweep (re-run tsc/lint, verify each completion claim has fresh evidence) rather than trusting prior runs. |
 | `arscontexta:health` | Vault health diagnostics — orphaned decisions, stale documentation |
@@ -68,7 +68,7 @@ If either fails, send feedback to Developer with specific errors.
 
 **Verification check (before stamping approval):** Even if the Developer reported tsc/lint passing, re-verification is required. Ask the user:
 
-> "Before I declare approval — want me to invoke `superpowers-verification-before-completion`? It enforces the Iron Law: no completion claims without fresh evidence. I'll re-run tsc/lint here, verify each completion claim, and only then stamp approval."
+> "Before I declare approval — want me to read and follow `superpowers-verification-before-completion`? It enforces the Iron Law: no completion claims without fresh evidence. I'll re-run tsc/lint here, verify each completion claim, and only then stamp approval."
 
 If they agree, follow the verification skill's gate function (identify command → run fresh → read full output → verify against claim) for every approval claim before reporting. If they decline, proceed with the standard flow but note in the report that verification was skipped at user request.
 
@@ -79,7 +79,7 @@ If they agree, follow the verification skill's gate function (identify command �
 Compare a live document's state against its schema to find what's filled vs empty:
 
 1. **Get the document** via MCP: `getDocument({ id: "<doc-id>" })`
-2. **Read the schema**: `document-models/<model>/schema.graphql`
+2. **Read the schema**: `document-models/<model>/v<N>/schema.graphql`
 3. **For each state field**, check:
    - Is it populated with real data (not null, not empty array, not default value)?
    - If empty: is it ever set by any operation in the editor?
@@ -104,7 +104,7 @@ See [query-field-mapping.md](references/query-field-mapping.md) for verified que
 
 **When to use:** Weekly, or when preparing for a backend coordination call.
 
-See [weekly-checklist-template.md](../../docs/ai/achra-api/weekly-checklist-template.md) for the template. Weekly instances live in `docs/ai/achra-api/weekly/`. Source-of-truth decisions go in [backend-requirements.md](../../docs/ai/achra-api/backend-requirements.md).
+If the repo keeps a backend sync folder (for example `docs/ai/achra-api/` with a weekly checklist template and `backend-requirements.md`), use it; otherwise skip this workflow.
 
 Steps: copy template to `weekly/YYYY-MM-DD.md`, carry forward unresolved items, run quick schema audit on changed models, update field mapping if schema changed, log decisions.
 
@@ -188,7 +188,7 @@ See [cleanup-history.md](references/cleanup-history.md) for what was removed and
 3. **Propose `/connect`** to wire review findings into existing vault notes — especially model design notes and the object relations topic map.
 4. **If cleanup was performed**, propose capturing the rationale: "Fields X, Y removed because Z — this extends the [[dead weight pattern]] in the vault."
 5. **Wait for user approval** before running any arscontexta command. Do NOT auto-extract.
-6. **Update `self/goals.md`** at `/mnt/f/PowerhouseVault/knowledge/self/goals.md` — note review completion and any maintenance items flagged.
+6. **Update `self/goals.md`** in the vault configured in `~/.claude/CLAUDE.md` (`self/goals.md`) — note review completion and any maintenance items flagged.
 
 **What's vault-worthy from this stage:**
 - Field traceability findings (what's actually used vs. dead)

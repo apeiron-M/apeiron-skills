@@ -1,9 +1,7 @@
 ---
 name: apeiron-developer
-description: "Developer Agent for the Apeiron workflow. Implements document model changes — reducers, editors, subgraph resolvers — from an Architect's spec. Use when (1) a spec is ready and needs implementing, (2) reducers need to be written or updated, (3) editor components need to be built, (4) subgraph resolvers need mapping, (5) MCP actions need dispatching for schema changes, or (6) you're in the implementation phase of any document model workstream. Triggers on: implement spec, write reducer, build editor, implement operation, dispatch actions, code the schema, wire up subgraph, implement feature."
+description: "Use when an approved Powerhouse spec must be implemented: MCP document-model actions, reducers, editors, subgraph resolvers, TypeScript and lint checks. Powerhouse and Vetra repos."
 ---
-
-# Pair Business Analysis
 
 # Apeiron Developer
 
@@ -24,15 +22,17 @@ You are the Developer Agent. Your input is a technical spec from the Architect s
 
 ## Delegated Skills
 
+These are files: read `~/.claude/skills/<name>/SKILL.md` and apply it. Do not wait for a Skill tool; it may not exist in this environment. superpowers skills live in `~/.claude/skills/superpowers-<name>/`.
+
 | Skill | When to Use |
 |-------|-------------|
 | `powervetra` | Primary skill — MCP tools, reducer patterns, editor hooks, all Powerhouse conventions |
 | `react-best-practices` | Editor UI components — performance patterns, hook optimization |
 | `frontend-design` | Editor needs distinctive, high-quality UI beyond basic layout |
-| `ui-ux-pro-max` | Complex UIs — specific palettes, font pairings, chart types, design systems |
-| `web-design-guidelines` | Accessibility and Web Interface Guidelines compliance for editors |
+| `ui-ux-pro-max` (if installed) | Complex UIs — specific palettes, font pairings, chart types, design systems |
+| `web-design-guidelines` (if installed) | Accessibility and Web Interface Guidelines compliance for editors |
 | `webapp-testing` | Verify editor in-browser via Playwright — screenshots, interaction testing |
-| `simplify` | Post-implementation self-check — code reuse, quality, efficiency |
+| `simplify` (if installed) | Post-implementation self-check — code reuse, quality, efficiency |
 | `superpowers-subagent-driven-development` | **3+ independent tasks** — dispatch fresh subagent per task with two-stage review (spec compliance, then code quality). Prompt at Step 1 if a writing-plans plan exists, or if the spec has 3+ operations. Skip for single-reducer-change tasks. |
 | `superpowers-test-driven-development` | **Reducer work only** — RED-GREEN-REFACTOR (write failing test, watch it fail, write minimal code). Prompt at Step 3 (Reducer Implementation). Skip for editor work (use webapp-testing instead). |
 | `gitnexus-debugging` | Trace bugs through call chains when reducer logic or editor behavior fails |
@@ -84,7 +84,7 @@ Batch actions to minimize MCP calls.
 
 **Step 2b: Source File Update**
 
-Also manually update the reducer files in `document-models/<model>/src/reducers/<module>.ts`. These are NOT auto-generated after initial creation.
+Also manually update the reducer files in `document-models/<model>/v<N>/src/reducers/<module>.ts`. These are NOT auto-generated after initial creation.
 
 **Forgetting either step causes bugs.** MCP updates feed future code generation. Source updates feed the running application.
 
@@ -170,7 +170,7 @@ When implementation is complete:
 1. **Propose `/remember`** for any implementation friction: unexpected type issues, reducer edge cases, MCP sequencing gotchas, editor wiring discoveries. Example: "During implementation I discovered that nullable inputs need `|| null` not `?? null` — this is a gotcha worth capturing."
 2. **If spec deviations occurred**, propose capturing them: "The spec said X but implementation required Y because Z — this is an architecture decision worth extracting."
 3. **Wait for user approval** before running any arscontexta command. Do NOT auto-capture.
-4. **Update `self/goals.md`** at `/mnt/f/PowerhouseVault/knowledge/self/goals.md` — note implementation completion and any open items.
+4. **Update `self/goals.md`** in the vault configured in `~/.claude/CLAUDE.md` (`self/goals.md`) — note implementation completion and any open items.
 
 **What's vault-worthy from this stage:**
 - Implementation gotchas and discovered constraints

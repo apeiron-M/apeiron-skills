@@ -2,6 +2,8 @@
 
 Central registry of all document models in this repo, their schemas, editors, and subgraph locations.
 
+**This file is a snapshot and goes stale.** The registry of record is `document-models/*/` in the current repo (schemas in `v<N>/schema.graphql`): list it first, and update this file when they differ.
+
 **Maintained by:** `apeiron-reviewer` (updated when models are added/removed)
 **Referenced by:** `apeiron-architect`, `apeiron-developer`, `apeiron-coordinator`
 

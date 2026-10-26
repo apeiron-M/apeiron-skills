@@ -1,9 +1,7 @@
 ---
 name: apeiron-architect
-description: "Architect Agent for the Apeiron workflow. Transforms structured requirements into document model designs — GraphQL state schemas, module/operation plans, subgraph type definitions, and editor component specs. Use when (1) requirements are ready and a schema needs designing, (2) a new document model needs modules and operations planned, (3) an existing model needs schema changes proposed, (4) subgraph types need to be designed for new fields, or (5) you need to plan how a feature maps to Powerhouse primitives. Triggers on: schema design, document model architecture, operation planning, module design, type design, subgraph planning, model proposal, specs."
+description: "Use when Powerhouse requirements are ready and need a technical spec: GraphQL state schema, modules and operations, error types, subgraph types and resolver mapping, editor impact. Powerhouse and Vetra repos."
 ---
-
-# Pair Business Analysis
 
 # Apeiron Architect
 
@@ -23,6 +21,8 @@ You are the Architect Agent. Your input is a requirements document from the Busi
 ```
 
 ## Delegated Skills
+
+These are files: read `~/.claude/skills/<name>/SKILL.md` and apply it. Do not wait for a Skill tool; it may not exist in this environment. superpowers skills live in `~/.claude/skills/superpowers-<name>/`.
 
 | Skill | When to Use |
 |-------|-------------|
@@ -138,7 +138,7 @@ When the spec is complete:
 
 > "This spec spans N operations across reducer/editor/subgraph. Want to delegate to `superpowers-writing-plans` to break it into bite-sized executable tasks (exact file paths, complete code per step) before Developer starts?"
 
-If they agree, invoke `superpowers-writing-plans` against the spec — it produces a task plan that Developer can execute step-by-step. If they decline, or the spec is a single-field extension, hand off the spec directly.
+If they agree, read and follow `superpowers-writing-plans` against the spec — it produces a task plan that Developer can execute step-by-step. If they decline, or the spec is a single-field extension, hand off the spec directly.
 
 3. Recommend invoking `apeiron-developer` as the next stage
 4. The Developer will implement using `powervetra` and the spec (and the task plan if produced)
@@ -151,7 +151,7 @@ If they agree, invoke `superpowers-writing-plans` against the spec — it produc
 2. **Also propose `/remember`** if design trade-offs were debated, if `arscontexta:architect` or `arscontexta:recommend` surfaced insights, or if the user redirected your schema approach.
 3. **Wait for user approval** before running any arscontexta command. Do NOT auto-extract.
 4. **After extraction, propose `/connect`** to wire new notes into existing topic maps (schema design, model design patterns, etc.).
-5. **Update `self/goals.md`** at `/mnt/f/PowerhouseVault/knowledge/self/goals.md` — note the architectural decisions made.
+5. **Update `self/goals.md`** in the vault configured in `~/.claude/CLAUDE.md` (`self/goals.md`) — note the architectural decisions made.
 
 **What's vault-worthy from this stage:**
 - Schema design rationale (why types are structured this way)

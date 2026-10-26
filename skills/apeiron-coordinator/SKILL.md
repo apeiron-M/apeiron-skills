@@ -1,6 +1,6 @@
 ---
 name: apeiron-coordinator
-description: "Coordinator Agent for the Apeiron workflow. Cross-cutting dependency tracking, deadline management, escalation prompts, and demo readiness across all workstreams. Use when (1) starting a new workstream that has external dependencies, (2) checking readiness before a demo or deadline, (3) something is blocked on an external team, (4) preparing for a weekly sync, (5) someone asks 'where are we on X?', or (6) any Apeiron handoff needs a dependency check. Triggers on: dependency, blocked, deadline, demo readiness, status check, escalation, where are we, chase, follow up, coordination, sync prep."
+description: "Use when a Powerhouse workstream depends on other teams or deadlines: dependency register, chasing and escalation drafts, demo readiness, status and weekly sync prep."
 ---
 
 # Apeiron Coordinator
@@ -29,6 +29,8 @@ You are the Coordinator Agent. You operate alongside — not inside — the four
 ```
 
 ## Delegated Skills
+
+These are files: read `~/.claude/skills/<name>/SKILL.md` and apply it. Do not wait for a Skill tool; it may not exist in this environment. superpowers skills live in `~/.claude/skills/superpowers-<name>/`.
 
 | Skill | When to Use |
 |-------|-------------|
@@ -242,7 +244,7 @@ In `apeiron-reviewer` approval step, before final sign-off:
 1. **Propose `/remember`** when a blocking pattern is resolved — how it was unblocked is operational knowledge worth capturing.
 2. **Propose `/remember`** when timeline estimates prove wrong — estimation lessons improve future coordination.
 3. **Wait for user approval** before running any arscontexta command. Do NOT auto-capture.
-4. **Update `self/goals.md`** at `/mnt/f/PowerhouseVault/knowledge/self/goals.md` — note dependency status changes for cross-session visibility.
+4. **Update `self/goals.md`** in the vault configured in `~/.claude/CLAUDE.md` (`self/goals.md`) — note dependency status changes for cross-session visibility.
 
 **What's vault-worthy from this stage:**
 - Dependency resolution patterns (what unblocked things)
