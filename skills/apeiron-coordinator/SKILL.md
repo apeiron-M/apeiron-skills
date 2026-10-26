@@ -77,6 +77,8 @@ Next demo/deadline: {date + description}
 
 ## Workflows
 
+**Keep the whole reply under about 900 words**: alerts first, then today's actions in order, then the readiness view, then the drafts.
+
 ### 1. Register Dependencies (Workstream Start)
 
 **When:** Starting a new workstream, or when the BA identifies external dependencies during requirements gathering.
