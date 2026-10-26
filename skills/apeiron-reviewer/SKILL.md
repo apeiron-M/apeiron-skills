@@ -140,7 +140,7 @@ This file is the **agent-readable source of truth** for what the model does toda
 When issues are found:
 
 1. **Classify** each issue:
-   - **BLOCKER** — must fix before merge (type errors, dead fields, missing reducer)
+   - **BLOCKER** — must fix before merge (type errors, dead fields, missing reducer, and every convention break that fails codegen or types: state type naming, list form `[T!]!`, missing `id: OID!`, money not `Amount_Money`, impure reducers)
    - **WARNING** — should fix but non-blocking (style issues, missing comments)
    - **NOTE** — informational (potential future concern)
 
