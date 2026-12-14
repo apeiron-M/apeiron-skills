@@ -2,6 +2,8 @@
 
 Shared Claude Code skills, hooks, and templates for Powerhouse document model development.
 
+This is the Powerhouse-specific version of a business analysis pipeline: the stages follow Powerhouse's patterns, document model conventions and delivery lifecycle, from requirements to reducers, editors and subgraphs.
+
 ## What's Included
 
 | Directory | Contents |
@@ -249,3 +251,7 @@ Skills are symlinked, so updates propagate to all repos immediately.
 ```
 cd evals/apeiron && python3 bench.py --stages architect --variants skill --tag my-change --desc "what changed"
 ```
+
+## Related
+
+[agency-ba-skills](https://github.com/apeiron-M/agency-ba-skills) is the stack-agnostic version of this pipeline, for agency and consulting work on any company's stack.
